@@ -1,0 +1,5 @@
+flowchart LR
+    A[Alumno solicita y paga tramite] --> B[En confirmacion de pago]
+    B -->|Pago confirmado| C[En tramite]
+    C -->|Revisor valida y firma| D[Finalizado - Descarga PDF]
+    D -->|Transcurren 6 meses| E[Archivado - Sin descarga]

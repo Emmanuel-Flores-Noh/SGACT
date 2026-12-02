@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 225" width="920" height="225" role="img" aria-label="Ciclo de vida de una constancia en SGACT">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #d9e1ec; stroke-width: 1.5; }
+      .title { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1B365D; }
+      .card-start { fill: #1B365D; stroke: #1B365D; stroke-width: 2; rx: 8; ry: 8; }
+      .card-warn { fill: #fffbeb; stroke: #b45309; stroke-width: 2; rx: 8; ry: 8; }
+      .card-info { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 8; ry: 8; }
+      .card-ok { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; rx: 8; ry: 8; }
+      .card-arch { fill: #f1f5f9; stroke: #64748b; stroke-width: 2; rx: 8; ry: 8; }
+      .lbl-white { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .sub-white { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; fill: #dbeafe; text-anchor: middle; }
+      .lbl-warn { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #92400e; text-anchor: middle; }
+      .lbl-info { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #1e40af; text-anchor: middle; }
+      .lbl-ok { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #166534; text-anchor: middle; }
+      .lbl-arch { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #334155; text-anchor: middle; }
+      .sub-dark { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; fill: #475569; text-anchor: middle; }
+      .actor { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 700; fill: #1B365D; text-anchor: middle; }
+      .actor-pill { fill: #e9eef5; rx: 10; ry: 10; }
+      .edge { stroke: #1B365D; stroke-width: 2; fill: none; }
+      .edge-lbl { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 600; fill: #334155; text-anchor: middle; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D" />
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect class="bg" x="6" y="6" width="908" height="213" rx="10" ry="10" />
+  <text class="title" x="24" y="30">Ciclo de vida de una solicitud de constancia — SGACT</text>
+
+  <!-- Paso 0: Solicitud -->
+  <rect class="actor-pill" x="45" y="48" width="84" height="18" />
+  <text class="actor" x="87" y="60">ALUMNO</text>
+  <rect class="card-start" x="20" y="76" width="134" height="92" />
+  <text class="lbl-white" x="87" y="108">Solicita y paga</text>
+  <text class="sub-white" x="87" y="126">Catálogo + Pasarela</text>
+  <text class="sub-white" x="87" y="142">(Tarjeta / Banco / OXXO)</text>
+
+  <!-- Flecha 1 -->
+  <line class="edge" x1="154" y1="122" x2="196" y2="122" marker-end="url(#arrow)" />
+  <text class="edge-lbl" x="175" y="112">Registra</text>
+
+  <!-- Estado 1: En confirmación de pago -->
+  <rect class="actor-pill" x="235" y="48" width="84" height="18" />
+  <text class="actor" x="277" y="60">SISTEMA</text>
+  <rect class="card-warn" x="200" y="76" width="154" height="92" />
+  <text class="lbl-warn" x="277" y="104">En confirmación</text>
+  <text class="lbl-warn" x="277" y="119">de pago</text>
+  <text class="sub-dark" x="277" y="138">Folio generado</text>
+  <text class="sub-dark" x="277" y="153">Sin descarga aún</text>
+
+  <!-- Flecha 2 -->
+  <line class="edge" x1="354" y1="122" x2="404" y2="122" marker-end="url(#arrow)" />
+  <text class="edge-lbl" x="379" y="108">Pago</text>
+  <text class="edge-lbl" x="379" y="119">validado</text>
+
+  <!-- Estado 2: En trámite -->
+  <rect class="actor-pill" x="438" y="48" width="84" height="18" />
+  <text class="actor" x="480" y="60">REVISOR</text>
+  <rect class="card-info" x="408" y="76" width="144" height="92" />
+  <text class="lbl-info" x="480" y="108">En trámite</text>
+  <text class="sub-dark" x="480" y="128">Visible en Bandeja</text>
+  <text class="sub-dark" x="480" y="144">Revisión y firma digital</text>
+
+  <!-- Flecha 3 -->
+  <line class="edge" x1="552" y1="122" x2="600" y2="122" marker-end="url(#arrow)" />
+  <text class="edge-lbl" x="576" y="108">Aprueba</text>
+  <text class="edge-lbl" x="576" y="119">y firma</text>
+
+  <!-- Estado 3: Finalizado -->
+  <rect class="actor-pill" x="634" y="48" width="84" height="18" />
+  <text class="actor" x="676" y="60">ALUMNO</text>
+  <rect class="card-ok" x="604" y="76" width="144" height="92" />
+  <text class="lbl-ok" x="676" y="108">Finalizado</text>
+  <text class="sub-dark" x="676" y="128">Constancia lista</text>
+  <text class="sub-dark" x="676" y="144">Descarga PDF activa</text>
+
+  <!-- Flecha 4 -->
+  <line class="edge" x1="748" y1="122" x2="784" y2="122" marker-end="url(#arrow)" />
+  <text class="edge-lbl" x="766" y="108">6</text>
+  <text class="edge-lbl" x="766" y="119">meses</text>
+
+  <!-- Estado 4: Archivado -->
+  <rect class="actor-pill" x="802" y="48" width="84" height="18" />
+  <text class="actor" x="844" y="60">SISTEMA</text>
+  <rect class="card-arch" x="788" y="76" width="112" height="92" />
+  <text class="lbl-arch" x="844" y="108">Archivado</text>
+  <text class="sub-dark" x="844" y="128">Vigencia vencida</text>
+  <text class="sub-dark" x="844" y="144">Sin descarga</text>
+
+  <!-- Nota pie -->
+  <text class="sub-dark" x="460" y="200">El historial de cambios de estado queda registrado en todo momento para consulta del Alumno y del Revisor.</text>
+</svg>

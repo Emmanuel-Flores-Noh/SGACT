@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 310" width="920" height="310" role="img" aria-label="Arquitectura del sistema SGACT">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #d9e1ec; stroke-width: 1.5; }
+      .title { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1B365D; }
+      .box { fill: #ffffff; stroke: #1B365D; stroke-width: 2; rx: 8; ry: 8; }
+      .box-accent { fill: #1B365D; stroke: #1B365D; stroke-width: 2; rx: 8; ry: 8; }
+      .box-db { fill: #eef3f9; stroke: #1B365D; stroke-width: 2; rx: 8; ry: 8; }
+      .label-dark { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #1B365D; text-anchor: middle; }
+      .label-white { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .sub-dark { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #475569; text-anchor: middle; }
+      .sub-white { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10.5px; fill: #dbeafe; text-anchor: middle; }
+      .edge { stroke: #1B365D; stroke-width: 2; fill: none; }
+      .edge-label { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 600; fill: #334155; text-anchor: middle; }
+      .badge-bg { fill: #e9eef5; rx: 4; ry: 4; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B365D" />
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect class="bg" x="6" y="6" width="908" height="298" rx="10" ry="10" />
+  <text class="title" x="24" y="30">Arquitectura por capas — SGACT (Docker Compose)</text>
+
+  <!-- Nodo 1: Navegador Web -->
+  <rect class="box" x="24" y="112" width="146" height="86" />
+  <text class="label-dark" x="97" y="148">Navegador Web</text>
+  <text class="sub-dark" x="97" y="167">Alumno / Revisor</text>
+  <text class="sub-dark" x="97" y="182">(Cliente SPA)</text>
+
+  <!-- Flecha 1 -> 2 -->
+  <line class="edge" x1="170" y1="155" x2="236" y2="155" marker-end="url(#arrow)" />
+  <rect class="badge-bg" x="174" y="128" width="58" height="18" />
+  <text class="edge-label" x="203" y="140">HTTP :5173</text>
+
+  <!-- Nodo 2: Frontend -->
+  <rect class="box" x="240" y="102" width="176" height="106" />
+  <text class="label-dark" x="328" y="135">Frontend</text>
+  <text class="sub-dark" x="328" y="154">React 18 + TypeScript</text>
+  <text class="sub-dark" x="328" y="170">React Router + Tailwind</text>
+  <text class="sub-dark" x="328" y="186">Vite (sgact_frontend)</text>
+
+  <!-- Flecha 2 -> 3 -->
+  <line class="edge" x1="416" y1="155" x2="496" y2="155" marker-end="url(#arrow)" />
+  <rect class="badge-bg" x="420" y="119" width="72" height="28" />
+  <text class="edge-label" x="456" y="131">Fetch API</text>
+  <text class="edge-label" x="456" y="143">Cookies :3000</text>
+
+  <!-- Nodo 3: Backend -->
+  <rect class="box-accent" x="500" y="96" width="186" height="118" />
+  <text class="label-white" x="593" y="128">Backend API REST</text>
+  <text class="sub-white" x="593" y="147">Node.js 22 + Express + TS</text>
+  <text class="sub-white" x="593" y="163">Sesiones · Validadores</text>
+  <text class="sub-white" x="593" y="179">Handlebars + Chromium</text>
+  <text class="sub-white" x="593" y="195">(sgact_backend)</text>
+
+  <!-- Flecha 3 -> 4 (DB) -->
+  <path class="edge" d="M 686 130 L 722 130 L 722 96 L 750 96" marker-end="url(#arrow)" />
+  <rect class="badge-bg" x="692" y="64" width="60" height="26" />
+  <text class="edge-label" x="722" y="75">Pool SQL</text>
+  <text class="edge-label" x="722" y="86">:3306</text>
+
+  <!-- Nodo 4: MariaDB -->
+  <rect class="box-db" x="754" y="50" width="142" height="92" />
+  <text class="label-dark" x="825" y="82">MariaDB 11.4</text>
+  <text class="sub-dark" x="825" y="100">Base de datos app_db</text>
+  <text class="sub-dark" x="825" y="116">9 tablas relacionales</text>
+  <text class="sub-dark" x="825" y="131">(sgact_database)</text>
+
+  <!-- Flecha 3 -> 5 (FS) -->
+  <path class="edge" d="M 686 180 L 722 180 L 722 222 L 750 222" marker-end="url(#arrow)" />
+  <rect class="badge-bg" x="690" y="232" width="64" height="26" />
+  <text class="edge-label" x="722" y="243">PDF / PNG</text>
+  <text class="edge-label" x="722" y="254">Firmas</text>
+
+  <!-- Nodo 5: Sistema de Archivos -->
+  <rect class="box-db" x="754" y="176" width="142" height="92" />
+  <text class="label-dark" x="825" y="206">Sistema de Archivos</text>
+  <text class="sub-dark" x="825" y="224">templates/ (.hbs)</text>
+  <text class="sub-dark" x="825" y="240">firmas/ · documents/</text>
+  <text class="sub-dark" x="825" y="256">tmp/ (previews)</text>
+</svg>

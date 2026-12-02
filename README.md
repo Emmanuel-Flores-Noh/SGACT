@@ -11,3 +11,5 @@
 * [Propuesta](./docs/propuesta_de_proyecto_sgact.md)
 * [Requisitos funcionales y no funcionales](./docs/documento_de_requisitos_sgact.md)
 * [Casos de uso](./docs/casos_de_uso_sgact.md)
+* [Manual de usuario](./docs/manual_de_usuario_sgact.md)
+* [Manual técnico](./docs/manual_tecnico_sgact.md)
