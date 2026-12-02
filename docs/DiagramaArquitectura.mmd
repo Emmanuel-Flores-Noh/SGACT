@@ -1,0 +1,5 @@
+flowchart LR
+    Usuario[Navegador Web] -->|HTTP :5173| Frontend[Frontend React + Vite]
+    Frontend -->|Fetch API + Cookies :3000| Backend[Backend Express + TypeScript]
+    Backend -->|Pool SQL :3306| DB[(MariaDB 11.4)]
+    Backend -->|Handlebars + Chromium| FS[(Sistema de Archivos: firmas / documents / tmp)]
